@@ -1,5 +1,6 @@
 namespace Domain;
 
+
 public class Recipient {
     public Guid Id { get; private set; }
     public string FullName { get; private set; } = string.Empty;
@@ -10,8 +11,10 @@ public class Recipient {
     
     public Recipient(Guid id, string fullName, string email, string? phoneNumber) {
         
+        // Walidacja danych dotyczących odbiorcy
         if (string.IsNullOrWhiteSpace(fullName))
             throw new ArgumentException("Full name cannot be null or empty");
+        
         if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(phoneNumber))
             throw new ArgumentException("Recipient has to have at lest e-mail address or phone number.");
         
@@ -21,6 +24,7 @@ public class Recipient {
         PhoneNumber = string.IsNullOrWhiteSpace(phoneNumber) ? null : phoneNumber.Trim();
     }
 
+    // Weryfikacja, czy komunikat może zostać wysłany do danej osoby konkretnym kanałem
     public bool CanReceive(NotificationChannel channel)  {
         switch (channel) {
             case NotificationChannel.Email:

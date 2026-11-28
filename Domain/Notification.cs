@@ -12,6 +12,7 @@ public class Notification {
 
     public Notification(NotificationChannel channel, string body, string? subject = null) {
         
+        // Walidacja poprawności formy powiadomienia/wiadomości
         if(string.IsNullOrWhiteSpace(body))
             throw new ArgumentException("Message cannot be empty.", nameof(body));
         
