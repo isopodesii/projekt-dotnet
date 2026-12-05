@@ -9,7 +9,7 @@ public class Recipient {
     
     private Recipient() { }
     
-    public Recipient(Guid id, string fullName, string email, string? phoneNumber) {
+    public Recipient(Guid id, string fullName, string? email, string? phoneNumber) {
         
         // Walidacja danych dotyczących odbiorcy
         if (string.IsNullOrWhiteSpace(fullName))
