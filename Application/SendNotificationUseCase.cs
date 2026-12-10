@@ -24,11 +24,7 @@ public class SendNotificationUseCase {
         var recipients = await _recipientRepository.GetAllAsync(cancellationToken);
 
         foreach (var recipient in recipients) {
-            SendResult result = sender switch {
-                EmailNotificationStrategy emailStrategy => emailStrategy.SendForRecipient(notification, recipient),
-                SmsNotificationStrategy smsStrategy => smsStrategy.SendForRecipient(notification, recipient),
-                _ => throw new InvalidOperationException($"There is no such strategy.")
-            };
+            var result = await sender.SendAsync(notification, recipient, cancellationToken);
 
             var status = result.Success ? NotificationStatus.Sent : NotificationStatus.Failed;
 

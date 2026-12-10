@@ -5,9 +5,10 @@ namespace Application;
 public class EmailNotificationStrategy : INotificationSender {
     public NotificationChannel Channel => NotificationChannel.Email;
 
-    public Task SendAsync(Notification notification, Recipient recipient, CancellationToken cancellationToken = default) {
-        SendForRecipient(notification, recipient);
-        return Task.CompletedTask;
+    public Task<SendResult> SendAsync(Notification notification, Recipient recipient,
+        CancellationToken cancellationToken = default) {
+        var result = SendForRecipient(notification, recipient);
+        return Task.FromResult(result);
     }
 
     public SendResult SendForRecipient(Notification notification, Recipient recipient) {

@@ -5,11 +5,10 @@ namespace Application;
 public class SmsNotificationStrategy : INotificationSender {
     public NotificationChannel Channel => NotificationChannel.Sms;
 
-    public Task SendAsync(Notification notification, Recipient recipient,
+    public Task<SendResult> SendAsync(Notification notification, Recipient recipient,
         CancellationToken cancellationToken = default) {
-
-        SendForRecipient(notification, recipient);
-        return Task.CompletedTask;
+        var result = SendForRecipient(notification, recipient);
+        return Task.FromResult(result);
     }
     
 

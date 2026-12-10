@@ -1,0 +1,15 @@
+### 1. Pobierz listę odbiorców
+GET http://localhost:5000/api/recipients
+
+### 2. Wyślij powiadomienie przez Email i SMS
+POST http://localhost:5000/api/notifications/send
+Content-Type: application/json
+
+{
+  "channels": ["Email", "Sms"],
+  "subject": "Test powiadomienia",
+  "body": "Cześć! To jest testowa wiadomość z naszego systemu."
+}
+
+### 3. Pobierz historię wysyłek z bazy danych
+GET http://localhost:5000/api/notifications/history
