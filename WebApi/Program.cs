@@ -20,9 +20,11 @@ public class Program {
             });
         });
 
-        // Konfiguracja SMTP
+        // Konfiguracja SMTP i SMS (Twilio)
         builder.Services.Configure<EmailSettings>(
             builder.Configuration.GetSection("EmailSettings"));
+        builder.Services.Configure<SmsSettings>(
+            builder.Configuration.GetSection("SmsSettings"));
 
         // Baza danych PostgreSQL
         builder.Services.AddDbContext<AppDbContext>(options =>
@@ -40,9 +42,13 @@ public class Program {
                 sp.GetRequiredService<FileNotificationArchive>()
             ]));
 
-        // Strategie wysyłki (prawdziwe SMTP dla e-maili + strategia SMS)
+        // Strategie wysyłki (prawdziwe SMTP dla e-maili + Twilio dla SMS)
         builder.Services.AddScoped<INotificationSender, SmtpEmailNotificationStrategy>();
         builder.Services.AddScoped<INotificationSender, SmsNotificationStrategy>();
+        //builder.Services.AddHttpClient<TwilioSmsNotificationStrategy>();
+        //builder.Services.AddScoped<INotificationSender>(sp =>
+           // sp.GetRequiredService<TwilioSmsNotificationStrategy>());
+
         builder.Services.AddScoped<SendNotificationUseCase>();
 
         var app = builder.Build();
